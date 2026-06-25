@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InternTrack 🎯
 
-## Getting Started
+**InternTrack** is a modern, lightweight, and highly responsive single-page web dashboard designed to centralize and simplify the internship application tracking journey. Built with Next.js, TypeScript, Tailwind CSS, and Recharts, it offers a visual workspace to monitor application progress, calculate key performance metrics, and view status distributions.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Key Features
+
+*   **Centralized Stats Hub**: Instant totals for applications, pending responses, active interviews, rejections, and success offers.
+*   **Application Status Distribution**: An interactive, responsive bar chart using Recharts that visualizes application volumes.
+*   **Full CRUD Management**: Seamlessly add new applications, edit details (company, role, status, tracking links), filter by status, and delete old items.
+*   **Intelligent Dynamic Analytics**: Live calculation of success rates (selected offers relative to overall applications) and rejection percentages with filled status indicator bars.
+*   **Search & Multi-Status Filtering**: Query by company or role and filter data tables instantly.
+*   **Client-Side Hydration & Persistence**: Automatically saves your applications to browser storage, persisting details securely across page reloads.
+*   **Responsive Multi-Viewport Designs**: Features a desktop spreadsheet table layout and a mobile stack card interface for on-the-go tracking.
+*   **Premium Visual Polish**: Implemented with shadows, scale animations, contrasting grid alignments, and custom toast notifications.
+
+---
+
+## 🛠️ Tech Stack
+
+*   **Framework**: Next.js 16 (App Router)
+*   **Language**: TypeScript
+*   **Styling**: Tailwind CSS v4 & Lucide Icons
+*   **Charts**: Recharts v3 (Custom SVG Rendering)
+*   **State & Storage**: React Context + Browser LocalStorage Hydration
+*   **Notifications**: Sonner
+
+---
+
+## 📂 Project Structure
+
+```
+intern-track/
+├── public/                 # Static assets
+└── src/
+    ├── app/                # Main application layout and routes
+    ├── components/         # Reusable React components
+    │   ├── common/         # Layout components (Navbar, Footer, Container)
+    │   ├── dashboard/      # Cards, charts, and metrics elements
+    │   ├── applications/   # Table, mobile card, and badge elements
+    │   └── forms/          # Form, dialog, and delete verification components
+    ├── context/            # Global application state context
+    ├── lib/                # Static constants and configurations
+    ├── schemas/            # Zod validation schemas
+    └── types/              # Type definition declarations
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ⚙️ Local Setup Guide
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Follow these steps to set up and run InternTrack locally:
 
-## Learn More
+### 1. Prerequisites
+Ensure you have Node.js (v18.x or higher) and npm (or yarn/pnpm) installed.
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Clone & Install Dependencies
+1. Navigate to the project root directory:
+   ```bash
+   cd intern-track
+   ```
+2. Install the package dependencies:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. Run Development Server
+Start the Next.js development server:
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. Build for Production
+To generate a production-ready build:
+```bash
+npm run build
+```
+The optimized bundle will be compiled into the `.next` directory, ready to be hosted.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔮 Future Scope
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*   **Database Syncing**: Implement a server backend (Node/Express, MongoDB) for secure cloud database backups and user authentication (login/register).
+*   **AI Resume Parser**: Automatically fill application details by parsing uploaded job descriptions and resumes.
+*   **Interview Reminders**: Integrate calendar APIs (Google/Outlook Calendar) or email notifications to remind users of upcoming interview dates.
+*   **Browser Extension Integration**: A browser clipper tool to save job listings directly from LinkedIn, Indeed, or Glassdoor with a single click.
